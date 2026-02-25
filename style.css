@@ -1,0 +1,582 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Inter', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #eef2f5;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .app-grid {
+      max-width: 1400px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* === BILLING ENTRY CARD (INDEX) === */
+    .pos-panel {
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      padding: 26px 24px;
+    }
+
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .header-bar h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0a1e3c;
+      letter-spacing: -0.5px;
+    }
+
+    .offline-badge {
+      background: #0f172a;
+      color: white;
+      padding: 8px 26px;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+/* ----- TOP SECTION : PRODUCT ENTRY (Enhanced & fully responsive) ----- */
+.entry-area {
+  background: #f8fafd;
+  border-radius: 24px;
+  padding: 28px 24px;
+  border: 1px solid #e2eaf1;
+  margin-bottom: 28px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.entry-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+/* Each field takes appropriate width on large screens, full width on small */
+.entry-grid .field {
+  flex: 1 1 160px;
+  min-width: 140px;
+}
+
+/* Part number field slightly larger */
+.entry-grid .field:first-child {
+  flex: 1.2 1 180px;
+}
+
+/* Add button aligns neatly */
+.entry-grid .field:last-child {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e3a5f;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* Responsive label handling */
+@media (max-width: 640px) {
+  .field label {
+    white-space: normal;
+    font-size: 11px;
+  }
+}
+
+.field input {
+  padding: 14px 16px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  font-size: 15px;
+  background: white;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.field input:hover {
+  border-color: #94a3b8;
+}
+
+.field input:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.1);
+  background-color: #ffffff;
+}
+
+.field input[readonly] {
+  background-color: #f8fafc;
+  color: #1e293b;
+  font-weight: 600;
+  border-color: #d1d9e6;
+}
+
+.btn {
+  background: #0f172a;
+  border: none;
+  color: white;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 40px;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.18s;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  height: 52px;
+}
+
+.btn-add {
+  background: #0f172a;
+  box-shadow: 0 6px 14px rgba(15,23,42,0.12);
+}
+
+.btn-add:hover {
+  background: #1e2a44;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px rgba(15,23,42,0.16);
+}
+
+.btn-refresh {
+  background: #475569;
+  padding: 12px 24px;
+  height: 48px;
+}
+
+.btn-refresh:hover {
+  background: #334155;
+}
+
+/* Suggestions dropdown */
+.suggestions-box {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  max-height: 280px;
+  overflow-y: auto;
+  box-shadow: 0 16px 24px -8px rgba(0,0,0,0.12);
+  position: absolute;
+  z-index: 1000;
+  width: calc(100% - 2px);
+  margin-top: 4px;
+  padding: 8px 0;
+}
+
+.suggestion-item {
+  padding: 14px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.1s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.suggestion-item:before {
+  content: "🔧";
+  opacity: 0.7;
+}
+
+.suggestion-item:hover {
+  background: #f1f5f9;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+/* Responsive breakpoints for product entry */
+@media (max-width: 1100px) {
+  .entry-grid .field {
+    flex: 1 1 180px;
+  }
+}
+
+@media (max-width: 900px) {
+  .entry-grid {
+    gap: 14px;
+  }
+  .entry-grid .field {
+    flex: 1 1 160px;
+  }
+  .entry-grid .field:last-child {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+  .btn-add {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .entry-area {
+    padding: 22px 18px;
+  }
+  
+  .entry-grid {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  
+  .entry-grid .field {
+    width: 100%;
+    flex: auto;
+    min-width: auto;
+  }
+  
+  .field input {
+    padding: 14px 16px;
+    font-size: 16px; /* prevents zoom on mobile */
+  }
+  
+  .btn, .btn-add, .btn-refresh {
+    width: 100%;
+    padding: 16px 20px;
+    height: auto;
+  }
+  
+  .suggestions-box {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    top: auto;
+    max-height: 240px;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 380px) {
+  .entry-area {
+    padding: 18px 14px;
+  }
+  
+  .field label {
+    font-size: 10px;
+  }
+  
+  .field input {
+    padding: 12px 14px;
+    border-radius: 16px;
+  }
+}
+
+/* For better touch targets */
+@media (pointer: coarse) {
+  .btn, .suggestion-item, .action-link {
+    min-height: 48px;
+  }
+  
+  .field input {
+    font-size: 16px;
+  }
+}
+
+    /* ----- BILL TABLE (with 18% tax indicator) ----- */
+    .bill-section {
+      margin-top: 12px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      padding: 16px 8px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .action-link {
+      color: #2563eb;
+      font-weight: 600;
+      margin: 0 5px;
+      cursor: pointer;
+    }
+
+    .action-link.delete { color: #b91c1c; }
+
+    .grand-total-row {
+      background: #f1f5f9;
+      font-weight: 800;
+    }
+
+    /* ----- PAYMENT & BALANCE (like reference) ----- */
+    .payment-area {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 30px;
+      margin-top: 24px;
+      padding: 20px 26px;
+      background: #f9fcff;
+      border-radius: 24px;
+    }
+
+    .received-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .received-box label {
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .received-box input {
+      padding: 12px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 30px;
+      width: 180px;
+      font-size: 16px;
+    }
+
+    .balance-big {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .due-warning { color: #b91c1c; margin-left: 6px; }
+
+    .action-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    /* === BOTTOM REFRESH BUTTON – manually reset bill after print === */
+    .bill-refresh-section {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+    .btn-hard-refresh {
+      background: #dc2626;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    /* === SEPARATE PRODUCT MANAGEMENT PAGE (embedded, but distinct) === */
+    .product-page {
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      border: 1px solid #dce3ec;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.02);
+    }
+
+    .product-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .product-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0b1f3a;
+    }
+
+    .badge-json {
+      background: #e6edf3;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #2d3c4c;
+    }
+
+    .product-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: flex-end;
+      margin-bottom: 30px;
+    }
+
+    .product-form .field {
+      width: 240px;
+    }
+
+    .small-btn {
+      background: #2563eb;
+      padding: 12px 26px;
+      border-radius: 40px;
+      font-size: 14px;
+    }
+
+    .reset-default-btn {
+      background: #64748b;
+    }
+
+    .product-list table {
+      width: 100%;
+    }
+
+    /* === FULLY RESPONSIVE (mobile, tablet) === */
+    @media (max-width: 1000px) {
+      .entry-grid { grid-template-columns: 1fr 1fr; }
+      .entry-grid .btn-add { grid-column: span 2; }
+    }
+
+    @media (max-width: 700px) {
+      .entry-grid { grid-template-columns: 1fr; }
+      .entry-grid .btn-add { grid-column: span 1; }
+      .payment-area { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* === INVOICE LAYOUT — EXACT LIKE REFERENCE, with SELLER = P.V AUTO SPARES === */
+    .invoice-exact {
+      background: white;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 8mm 8mm 5mm;
+      font-family: 'Courier New', 'Segoe UI', monospace, sans-serif;
+      border: 1px solid #aaa;
+    }
+
+    .invoice-header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .shop-address {
+      font-size: 14px;
+    }
+
+    .tax-invoice-title {
+      font-size: 22px;
+      font-weight: 800;
+      border-bottom: 2px solid black;
+      display: inline-block;
+      margin: 10px 0 14px;
+    }
+
+    .customer-details-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      border: 1px solid black;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    .invoice-table-classic {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid black;
+    }
+
+    .invoice-table-classic th {
+      background: #e5e9f0;
+      border: 1px solid black;
+      padding: 8px 3px;
+      font-size: 12px;
+    }
+
+    .invoice-table-classic td {
+      border: 1px solid black;
+      padding: 7px 3px;
+      font-size: 12px;
+    }
+
+    .tax-summary {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+
+    .tax-table {
+      width: 380px;
+      border-collapse: collapse;
+      border: 1px solid black;
+    }
+
+    .tax-table td {
+      border: 1px solid black;
+      padding: 8px 8px;
+    }
+
+    .amount-words-gokulam {
+      border-top: 2px solid #000;
+      margin-top: 22px;
+      padding-top: 16px;
+      font-weight: 600;
+    }
+
+    .bank-details {
+      font-size: 13px;
+      margin-top: 18px;
+      border-top: 1px dashed;
+      padding-top: 14px;
+    }
+
+    @media print {
+      .no-print, .product-page, .pos-panel, .action-buttons, .bill-refresh-section { display: none; }
+      .invoice-exact { box-shadow: none; border: none; }
+    }
